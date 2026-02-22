@@ -1,0 +1,126 @@
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+.eggs/
+
+# ============================================================
+# Virtual Environments
+# ============================================================
+venv/
+env/
+.env/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ============================================================
+# Model Weights (LARGE FILES - tracked via Git LFS)
+# If NOT using Git LFS, these stay ignored entirely.
+# If using Git LFS, remove lines below and keep .gitattributes.
+# ============================================================
+# *.pt
+# *.pth
+# *.onnx
+# *.weights
+# *.pkl
+
+# ============================================================
+# Security - NEVER commit these
+# ============================================================
+config/encryption.key
+*.key
+*.pem
+*.p12
+.env
+secrets.yaml
+secrets.json
+
+# ============================================================
+# Data & Media (large files)
+# ============================================================
+data/students/          # Student enrollment photos (private)
+data/database/          # SQLite databases (generated at runtime)
+data/sessions/          # Session logs (generated at runtime)
+output/                 # Output videos and frames
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.bmp
+
+# ============================================================
+# Trained Models (generated, not source code)
+# ============================================================
+data/models/svm_classifier.pkl
+data/models/*.pkl
+data/models/*.joblib
+
+# ============================================================
+# Logs
+# ============================================================
+logs/
+*.log
+
+# ============================================================
+# IDE / Editor
+# ============================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ============================================================
+# OS
+# ============================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# Jupyter Notebooks
+# ============================================================
+.ipynb_checkpoints/
+*.ipynb
+
+# ============================================================
+# Testing & Coverage
+# ============================================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ============================================================
+# Misc
+# ============================================================
+*.tmp
+*.bak
+*.backup
+~$*

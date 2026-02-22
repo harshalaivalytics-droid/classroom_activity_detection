@@ -1,0 +1,42 @@
+# Core Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.1.0          # YOLOv8-M, YOLOv8-Pose
+
+# Computer Vision
+opencv-python>=4.8.0
+opencv-contrib-python>=4.8.0
+Pillow>=10.0.0
+
+# Scientific Computing
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Machine Learning
+scikit-learn>=1.3.0         # SVM, Random Forest
+joblib>=1.3.0               # Model serialization
+
+# Tracking
+filterpy>=1.4.5             # Kalman filter for ByteTrack
+lap>=0.4.0                  # Linear assignment problem
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+cvzone>=1.6.0
+
+# Database
+sqlalchemy>=2.0.0
+cryptography>=41.0.0        # AES encryption for embeddings
+
+# Configuration
+PyYAML>=6.0.1
+python-dotenv>=1.0.0
+
+# Utils
+tqdm>=4.65.0
+pandas>=2.0.0
+
+# Optional: GPU Acceleration (install if needed)
+# onnx>=1.14.0
+# onnxruntime-gpu>=1.15.0

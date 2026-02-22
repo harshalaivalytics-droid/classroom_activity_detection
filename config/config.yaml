@@ -1,0 +1,158 @@
+# Classroom Engagement System Configuration
+
+# Detection Settings
+detection:
+  model: yolov8m.pt           # YOLOv8-Medium for person detection
+  confidence: 0.5             # Minimum confidence threshold
+  iou_threshold: 0.45         # NMS IoU threshold
+  input_size: 640             # Input image size
+  device: 0                   # GPU device ID (0 for first GPU, 'cpu' for CPU)
+  half_precision: true        # Use FP16 for faster inference on RTX 3050
+
+# Person Identification Settings (Fan et al. 2025 - MobileNet+SSA-SVM)
+identification:
+  # MobileNet Feature Extractor
+  mobilenet_version: mobilenet_v3_large
+  feature_dim: 1280           # MobileNetV3-Large output dimension
+  image_size: 224             # Input size for MobileNet
+  
+  # SSA-SVM Classifier
+  svm_threshold: 0.7          # Minimum probability for identification
+  unknown_threshold: 0.5      # Below this, classify as "Unknown"
+  
+  # SSA Optimization Parameters
+  ssa:
+    population_size: 25       # Number of sparrows
+    max_iterations: 80        # SSA iterations
+    producers_ratio: 0.2      # Top 20% are producers
+    safety_threshold: 0.6     # Anti-predation threshold
+    search_range:
+      C: [0.1, 100]          # SVM C parameter range
+      gamma: [0.001, 1]      # SVM gamma range
+      kernel: ['rbf', 'linear', 'poly']
+  
+  # Encryption
+  encrypt_embeddings: true    # AES-256 encryption for stored embeddings
+  encryption_key_file: config/encryption.key
+
+# Pose Estimation & Engagement Settings (Wang 2025, JAIEA 2025)
+engagement:
+  # Pose Estimation
+  pose_model: yolov8x-pose.pt  # YOLOv8-Extra Large Pose for accuracy
+  keypoint_threshold: 0.3      # Minimum keypoint confidence
+  num_keypoints: 17            # COCO keypoints
+  
+  # Pose Features (24-dimensional)
+  features:
+    head_pose: true            # Head pitch, yaw
+    body_posture: true         # Shoulder alignment, torso lean
+    hand_activity: true        # Hand raised, on face, typing, phone
+    temporal: true             # Movement variance, stability
+    window_size: 10            # Frames for temporal features (0.5s at 20 FPS)
+  
+  # Engagement Classification
+  classifier_type: random_forest  # 'random_forest' or 'lstm'
+  
+  random_forest:
+    n_estimators: 100
+    max_depth: 15
+    min_samples_split: 5
+  
+  lstm:
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.3
+    sequence_length: 10
+  
+  # Activity Categories
+  categories:
+    - sleeping
+    - using_mobile
+    - reading
+    - writing
+    - sitting
+    - hand_raising
+  
+  # Engagement Thresholds
+  thresholds:
+    alert_disengaged: 0.3     # Alert if engagement score < 30%
+    alert_duration: 300       # Alert after 5 minutes (300 seconds)
+
+# Tracking Settings (ByteTrack)
+tracking:
+  tracker: bytetrack
+  max_age: 30                 # Max frames to keep lost track
+  min_hits: 3                 # Minimum detections to confirm track
+  iou_threshold: 0.3          # IoU threshold for matching
+  use_reid: true              # Use MobileNet features for ReID
+  reid_weight: 0.3            # Weight for ReID similarity (0-1)
+
+# Performance Settings
+performance:
+  target_fps: 20              # Target FPS for real-time processing
+  max_batch_size: 16          # Batch size for GPU inference
+  frame_skip: 1               # Process every Nth frame (1 = no skip)
+  use_tensorrt: false         # TensorRT optimization (requires setup)
+  num_workers: 2              # DataLoader workers
+
+# Visualization Settings
+visualization:
+  display_width: 1280
+  display_height: 720
+  show_skeleton: true
+  show_bbox: true
+  show_labels: true
+  show_confidence: true
+  show_engagement_score: true
+  
+  # Colors (BGR format)
+  colors:
+    sleeping: [0, 0, 255]           # Red
+    using_mobile: [255, 0, 255]     # Magenta
+    reading: [0, 255, 255]          # Yellow
+    writing: [0, 255, 0]            # Green
+    sitting: [200, 200, 200]        # Light Gray
+    hand_raising: [0, 255, 128]     # Bright Green
+    unknown: [128, 128, 128]        # Gray
+  
+  # Dashboard
+  heatmap_resolution: [64, 48]
+  update_interval: 1          # Update dashboard every N seconds
+
+# Analytics Settings
+analytics:
+  save_sessions: true
+  session_dir: data/sessions
+  log_interval: 5             # Log metrics every N seconds
+  
+  # Metrics to track
+  metrics:
+    - class_engagement_avg
+    - individual_engagement
+    - hand_raise_count
+    - phone_usage_count
+    - attention_duration
+  
+  # Report Generation
+  generate_reports: true
+  report_format: ['json', 'csv']
+  
+# Database Settings
+database:
+  type: sqlite
+  path: data/database/students.db
+  backup_interval: 3600       # Backup every hour (seconds)
+
+# Privacy Settings
+privacy:
+  local_only: true            # Never transmit data externally
+  auto_delete_sessions: false # Auto-delete old sessions
+  retention_days: 30          # Days to keep session data
+  anonymize_reports: false    # Remove PII from reports
+
+# Logging
+logging:
+  level: INFO                 # DEBUG, INFO, WARNING, ERROR
+  log_file: logs/system.log
+  max_log_size: 10485760      # 10 MB
+  backup_count: 5             # Keep 5 backup log files
